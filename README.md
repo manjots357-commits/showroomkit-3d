@@ -4,6 +4,8 @@
 
 ShowroomKit 3D runs entirely in the browser. It has no backend, no API keys, no paid services and no external assets, so you can fork it, deploy it as a public repo, and use it in client calls.
 
+**Live demo:** https://showroomkit-3d.vercel.app/
+
 ---
 
 ## The Demo-to-Deployment Gap
