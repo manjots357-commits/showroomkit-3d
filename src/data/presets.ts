@@ -10,6 +10,7 @@ export type PresetId =
   | 'coaching-institute'
   | 'jewellery-showroom'
   | 'phulkari-boutique'
+  | 'clothing-boutique'
   | 'family-clinic';
 
 /** Gurmukhi (Punjabi) copy for a preset. */
@@ -272,6 +273,27 @@ export const PRESETS: IndustryPreset[] = [
       cta: "ਫਿਟਿੰਗ ਬੁੱਕ ਕਰੋ",
       serviceTags: ["ਫੁਲਕਾਰੀ ਸੂਟ", "ਦੁਲਹਨ ਪਹਿਰਾਵਾ", "ਨਾਪ ਮੁਤਾਬਕ ਸਿਲਾਈ", "ਅਲਟਰੇਸ਼ਨ"],
       trustSignals: ["ਡਿਲੀਵਰੀ ਤੋਂ ਪਹਿਲਾਂ ਫਿਟਿੰਗ", "ਡਿਲੀਵਰੀ ਦੀ ਤਰੀਕ ਲਿਖਤੀ", "ਹੱਥ ਨਾਲ ਪੂਰੀ ਕੀਤੀ ਕਢਾਈ", "ਪਹਿਲਾਂ ਕੱਪੜੇ ਦੇ ਨਮੂਨੇ"],
+    },
+  },
+  {
+    id: 'clothing-boutique',
+    name: "Clothing Boutique",
+    shortName: "Clothing Boutique",
+    accent: '#D4A373',
+    audience: "shoppers looking for tailored outfits, occasion wear and ready-to-wear collections",
+    headline: "Dressed for every chapter of your story.",
+    subcopy: "Ready-to-wear and occasion collections, tailored fittings and a boutique team that helps you choose the right cut for the moment.",
+    cta: "View Collection",
+    serviceTags: ["Ready-to-Wear", "Occasion Wear", "Tailoring & Alterations", "Styling Consultation"],
+    trustSignals: ["Fitting room by appointment", "Fabric samples shown first", "Delivery date agreed in writing", "Alterations available"],
+    pa: {
+      name: "ਕੱਪੜਾ ਬੁਟੀਕ",
+      shortName: "ਕੱਪੜਾ ਬੁਟੀਕ",
+      headline: "ਹਰ ਮੌਕੇ ਲਈ, ਤੁਹਾਡੀ ਆਪਣੀ ਪੋਸ਼ਾਕ।",
+      subcopy: "ਤਿਆਰ ਕੱਪੜੇ ਤੇ ਖ਼ਾਸ ਮੌਕਿਆਂ ਦੇ ਕਲੈਕਸ਼ਨ, ਨਾਪ ਮੁਤਾਬਕ ਫਿਟਿੰਗ ਅਤੇ ਬੁਟੀਕ ਟੀਮ ਦੀ ਸਲਾਹ ਨਾਲ ਸਹੀ ਕੱਟ ਚੁਣੋ।",
+      cta: "ਕਲੈਕਸ਼ਨ ਵੇਖੋ",
+      serviceTags: ["ਤਿਆਰ ਕੱਪੜੇ", "ਖ਼ਾਸ ਮੌਕੇ ਦੇ ਕੱਪੜੇ", "ਸਿਲਾਈ ਤੇ ਅਲਟਰੇਸ਼ਨ", "ਸਟਾਈਲ ਸਲਾਹ"],
+      trustSignals: ["ਟ੍ਰਾਇਲ ਰੂਮ ਅਪੌਇੰਟਮੈਂਟ ਨਾਲ", "ਕੱਪੜੇ ਦੇ ਨਮੂਨੇ ਪਹਿਲਾਂ", "ਡਿਲੀਵਰੀ ਦੀ ਤਰੀਕ ਲਿਖਤੀ", "ਅਲਟਰੇਸ਼ਨ ਉਪਲਬਧ"],
     },
   },
   {

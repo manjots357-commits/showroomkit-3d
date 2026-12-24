@@ -1,3 +1,4 @@
+import { useTx } from '../i18n';
 import { lazy, Suspense, type Dispatch, type SetStateAction } from 'react';
 import { PRESETS, type IndustryPreset, type PresetId } from '../data/presets';
 import { toStarterConfigJSON, type CameraState, type SceneSettings } from '../lib/sceneConfig';
@@ -24,16 +25,16 @@ interface Props {
 
 export default function SandboxSection(props: Props) {
   const { preset, pitch, settings, camera, pulseKey, reducedMotion } = props;
+  const tx = useTx();
 
   return (
     <section id="sandbox" className="section" aria-labelledby="sandbox-title">
       <div className="container">
-        <SectionHeader id="sandbox-title" eyebrow="01 · Live Sandbox" title="3D Showroom Preview">
-          Pick a weather mode, tune fog, snow, glass, parallax and particles in real time, then export the exact
-          values as a starter config for your build.
+        <SectionHeader id="sandbox-title" eyebrow={tx('01 · Live Sandbox')} title={tx('3D Showroom Preview')}>
+          {tx('Pick a weather mode, tune fog, snow, glass, parallax and particles in real time, then export the exact values as a starter config for your build.')}
         </SectionHeader>
 
-        <div className="preset-chips reveal" role="group" aria-label="Quick preset switch">
+        <div className="preset-chips reveal" role="group" aria-label={tx('Quick preset switch')}>
           {PRESETS.map((p) => (
             <button
               key={p.id}

@@ -33,6 +33,24 @@ Every v1 feature still works the same way.
 
 ---
 
+## For the judges: 2-minute demo
+
+1. Run `npm install`, then `npm run dev`, and open the printed address.
+2. Pick a preset (Clothing Boutique, Boutique Salon or Dhaba), type a business name and city.
+3. In **Starter Website Code Exporter**, choose **Download site (ZIP)**.
+4. Unzip it, open a terminal in the unzipped folder and run `python -m http.server 8000`, then visit `http://localhost:8000`. Opening `index.html` directly also works.
+5. Scroll the page, switch to ਪੰਜਾਬੀ, and try it at phone width.
+
+The ZIP has no CDN requests. It can be uploaded as it is to Vercel or GitHub Pages.
+
+| | Desktop | Mobile |
+|---|---|---|
+| Boutique | <img src="docs/screenshots/boutique-desktop.jpg" width="460" alt="Boutique sample, desktop"> | <img src="docs/screenshots/boutique-mobile.jpg" width="150" alt="Boutique sample, mobile"> |
+| Salon | <img src="docs/screenshots/salon-desktop.jpg" width="460" alt="Salon sample, desktop"> | <img src="docs/screenshots/salon-mobile.jpg" width="150" alt="Salon sample, mobile"> |
+| Restaurant | <img src="docs/screenshots/restaurant-desktop.jpg" width="460" alt="Restaurant sample, desktop"> | <img src="docs/screenshots/restaurant-mobile.jpg" width="150" alt="Restaurant sample, mobile"> |
+
+Sample names and text are placeholders.
+
 ## Features
 
 ### 1. Live 3D Showroom Preview Sandbox
@@ -231,6 +249,8 @@ Issues and pull requests are welcome. Please:
 
 [MIT](./LICENSE) © 2026 Manjot Singh
 
+Exported websites also contain three.js (MIT) and bundled fonts (SIL Open Font License 1.1); their licence texts are included in the ZIP.
+
 ## Attribution
 
 Created by **Manjot Singh | Cyber Singh Creative Studio**: [https://cybersingh.in](https://cybersingh.in)
@@ -240,11 +260,12 @@ Created by **Manjot Singh | Cyber Singh Creative Studio**: [https://cybersingh.i
 ## What's new in v1.1: Punjab edition
 
 - **ਪੰਜਾਬੀ / English switch**: the whole UI and every preset work in Gurmukhi (Noto Sans Gurmukhi bundled, no CDN).
-- **12 local-business presets** with bilingual copy (generic sample content only).
-- **Download Site (ZIP)**: one click generates a complete static bilingual website (`index.html`, `styles.css`, `main.js`, `vercel.json`, README) with a 3D hero, Call / WhatsApp / Maps buttons, `LocalBusiness` JSON-LD, a low-bandwidth mode (3D off on Save-Data/2G) and a static fallback. Unzip and drop on Vercel, Netlify or GitHub Pages; no build step.
+- **13 local-business presets** with bilingual copy (generic sample content only).
+- **Download Site (ZIP)**: one click generates a complete static bilingual website (`index.html`, `styles.css`, `site.js`, `scene.js`, fonts, licences, `vercel.json`, README) with a 3D hero built for that trade, snow and fog, Call / WhatsApp / Maps buttons, `LocalBusiness` JSON-LD, a low-bandwidth mode (3D off on Save-Data/2G) and a static fallback. Unzip and double-click `index.html`, or drop the folder on Vercel, Netlify or GitHub Pages; no build step, no CDN.
+- **Preview Site**: opens the same website in a new tab without downloading it.
 - The phone number defaults to an obviously fake placeholder (`+910000000000`): replace it before launch.
 
 ### ਸੰਖੇਪ (Punjabi)
-ShowroomKit 3D ਹੁਣ ਪੰਜਾਬੀ ਵਿੱਚ ਵੀ ਚੱਲਦਾ ਹੈ, 12 ਲੋਕਲ ਕਾਰੋਬਾਰੀ ਪ੍ਰੀਸੈੱਟ ਹਨ, ਤੇ "Download Site (ZIP)" ਨਾਲ ਪੂਰੀ ਦੋ-ਭਾਸ਼ੀ ਸਾਈਟ ਇੱਕ ਕਲਿੱਕ ਵਿੱਚ ਬਣ ਜਾਂਦੀ ਹੈ।
+ShowroomKit 3D ਹੁਣ ਪੰਜਾਬੀ ਵਿੱਚ ਵੀ ਚੱਲਦਾ ਹੈ, 13 ਲੋਕਲ ਕਾਰੋਬਾਰੀ ਪ੍ਰੀਸੈੱਟ ਹਨ, ਤੇ "Download Site (ZIP)" ਨਾਲ ਪੂਰੀ ਦੋ-ਭਾਸ਼ੀ ਸਾਈਟ ਇੱਕ ਕਲਿੱਕ ਵਿੱਚ ਬਣ ਜਾਂਦੀ ਹੈ।
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add presets or languages.

@@ -1222,3 +1222,16 @@ input[type='range']:disabled {
   font-weight: 700;
 }
 .lang-switch__btn:focus-visible { outline: 2px solid var(--heading); outline-offset: -2px; }
+
+/* Keep the control panel inside narrow screens. */
+.control-panel,
+.sandbox > * {
+  min-width: 0;
+}
+.control-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.swatches {
+  flex-wrap: wrap;
+  min-width: 0;
+}

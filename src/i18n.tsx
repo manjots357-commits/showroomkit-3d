@@ -53,6 +53,10 @@ const EN = {
     'Download a complete, deployable static site (ZIP) or copy the Vite + React starter files. Both are pre-filled with the current preset, weather mode, 3D values, pitch and layout.',
   'export.zip': 'Download Site (ZIP)',
   'export.zipBusy': 'Building ZIP…',
+  'export.preview': 'Preview Site',
+  'export.previewBusy': 'Opening…',
+  'export.siteError': 'The site could not be built. Reload this page and try again.',
+  'export.popupBlocked': 'Your browser blocked the preview tab. Allow pop-ups for this page, then try again.',
   'export.zipHint':
     'The ZIP is a finished bilingual site (English + ਪੰਜਾਬੀ) with a 3D hero, services, WhatsApp / call / Maps buttons, a low-bandwidth fallback and local-business SEO. Unzip, then drag the folder onto Vercel or push it to GitHub Pages.',
   'export.approval': 'Copy Approval JSON',
@@ -111,6 +115,10 @@ const PA: Record<Key, string> = {
     'ਪੂਰੀ ਤਿਆਰ ਸਟੈਟਿਕ ਸਾਈਟ (ZIP) ਡਾਊਨਲੋਡ ਕਰੋ ਜਾਂ Vite + React ਸਟਾਰਟਰ ਫਾਈਲਾਂ ਕਾਪੀ ਕਰੋ। ਦੋਵੇਂ ਮੌਜੂਦਾ ਪ੍ਰੀਸੈੱਟ, ਮੌਸਮ, 3D ਮੁੱਲਾਂ, ਪਿੱਚ ਅਤੇ ਲੇਆਉਟ ਨਾਲ ਭਰੇ ਹੁੰਦੇ ਹਨ।',
   'export.zip': 'ਸਾਈਟ ਡਾਊਨਲੋਡ ਕਰੋ (ZIP)',
   'export.zipBusy': 'ZIP ਬਣ ਰਹੀ ਹੈ…',
+  'export.preview': 'ਸਾਈਟ ਵੇਖੋ',
+  'export.previewBusy': 'ਖੁੱਲ੍ਹ ਰਹੀ ਹੈ…',
+  'export.siteError': 'ਸਾਈਟ ਨਹੀਂ ਬਣ ਸਕੀ। ਪੰਨਾ ਰੀਲੋਡ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+  'export.popupBlocked': 'ਬ੍ਰਾਊਜ਼ਰ ਨੇ ਨਵੀਂ ਟੈਬ ਰੋਕ ਦਿੱਤੀ। ਇਸ ਪੰਨੇ ਲਈ ਪੌਪ-ਅੱਪ ਚਾਲੂ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
   'export.zipHint':
     'ZIP ਵਿੱਚ ਪੂਰੀ ਦੋ-ਭਾਸ਼ਾਈ ਸਾਈਟ (ਪੰਜਾਬੀ + English) ਹੈ: 3D ਹੀਰੋ, ਸੇਵਾਵਾਂ, ਵਟਸਐਪ / ਕਾਲ / ਮੈਪ ਬਟਨ, ਘੱਟ ਇੰਟਰਨੈੱਟ ਲਈ ਸਧਾਰਨ ਰੂਪ ਅਤੇ ਲੋਕਲ SEO। ਖੋਲ੍ਹੋ ਅਤੇ ਫੋਲਡਰ Vercel ਤੇ ਸੁੱਟੋ ਜਾਂ GitHub Pages ਤੇ ਚੜ੍ਹਾਓ।',
   'export.approval': 'Approval JSON ਕਾਪੀ ਕਰੋ',
@@ -131,3 +139,45 @@ export const makeT = (lang: Lang) => (key: Key) => DICTS[lang][key] ?? EN[key];
 export const I18nContext = createContext<I18n>({ lang: 'en', setLang: () => {}, t: makeT('en') });
 
 export const useI18n = () => useContext(I18nContext);
+
+/** Panel labels that live as English strings in data files, keyed by that English text. */
+const PA_UI: Record<string, string> = {
+  'Scene Controls': 'ਸੀਨ ਕੰਟਰੋਲ',
+  'Atmosphere / Weather': 'ਮਾਹੌਲ / ਮੌਸਮ',
+  'Weather mode': 'ਮੌਸਮ ਚੁਣੋ',
+  'Fog Only': 'ਸਿਰਫ਼ ਧੁੰਦ',
+  'Snowfall': 'ਬਰਫ਼ਬਾਰੀ',
+  'Fog + Snow': 'ਧੁੰਦ + ਬਰਫ਼',
+  'Clear': 'ਸਾਫ਼',
+  'Fog Density': 'ਧੁੰਦ ਦੀ ਸੰਘਣਤਾ',
+  'Fog Depth': 'ਧੁੰਦ ਦੀ ਡੂੰਘਾਈ',
+  'Snow Density': 'ਬਰਫ਼ ਦੀ ਮਾਤਰਾ',
+  'Snow Speed': 'ਬਰਫ਼ ਦੀ ਰਫ਼ਤਾਰ',
+  'Materials & Motion': 'ਸਮੱਗਰੀ ਤੇ ਹਰਕਤ',
+  'Glass Opacity': 'ਸ਼ੀਸ਼ੇ ਦੀ ਗੂੜ੍ਹਾਈ',
+  'Surface Sheen': 'ਸਤ੍ਹਾ ਦੀ ਚਮਕ',
+  'Parallax Intensity': 'ਪੈਰਾਲੈਕਸ ਦੀ ਤੀਬਰਤਾ',
+  'Particle Count': 'ਕਣਾਂ ਦੀ ਗਿਣਤੀ',
+  'Accent Color': 'ਮੁੱਖ ਰੰਗ',
+  'Preset accent colors': 'ਪ੍ਰੀਸੈੱਟ ਰੰਗ',
+  'Camera': 'ਕੈਮਰਾ',
+  'Hero': 'ਮੁੱਖ ਦ੍ਰਿਸ਼',
+  'Scroll preview': 'ਸਕਰੋਲ ਝਲਕ',
+  'Reset Scene': 'ਸੀਨ ਮੁੜ ਸੈੱਟ ਕਰੋ',
+  'Copy Starter Config JSON': 'Config JSON ਕਾਪੀ ਕਰੋ',
+  'Copied!': 'ਕਾਪੀ ਹੋ ਗਿਆ!',
+  'Copy failed': 'ਕਾਪੀ ਨਹੀਂ ਹੋਇਆ',
+  'Starter config copied to clipboard': 'Config ਕਾਪੀ ਹੋ ਗਈ',
+  'Reduced motion is on: snow and mist are shown as a still frame.': 'ਘੱਟ ਹਰਕਤ ਚਾਲੂ ਹੈ: ਬਰਫ਼ ਤੇ ਧੁੰਦ ਖੜ੍ਹੀ ਤਸਵੀਰ ਵਜੋਂ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ।',
+  '01 · Live Sandbox': '01 · ਲਾਈਵ ਸੈਂਡਬਾਕਸ',
+  '3D Showroom Preview': '3D ਸ਼ੋਅਰੂਮ ਝਲਕ',
+  'Quick preset switch': 'ਪ੍ਰੀਸੈੱਟ ਬਦਲੋ',
+  'Pick a weather mode, tune fog, snow, glass, parallax and particles in real time, then export the exact values as a starter config for your build.': 'ਮੌਸਮ ਚੁਣੋ, ਧੁੰਦ, ਬਰਫ਼, ਸ਼ੀਸ਼ਾ, ਪੈਰਾਲੈਕਸ ਤੇ ਕਣ ਲਾਈਵ ਬਦਲੋ, ਫਿਰ ਉਹੀ ਮੁੱਲ ਆਪਣੀ ਸਾਈਟ ਲਈ config ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ।',
+  'Used by Fog Only and Fog + Snow': 'ਇਹ ਚਲਾਉਣ ਲਈ ਧੁੰਦ ਵਾਲਾ ਮੌਸਮ ਚੁਣੋ।',
+  'Used by Snowfall and Fog + Snow': 'ਇਹ ਚਲਾਉਣ ਲਈ ਧੁੰਦ ਵਾਲਾ ਮੌਸਮ ਚੁਣੋ।',
+};
+
+export const useTx = () => {
+  const { lang } = useContext(I18nContext);
+  return (en: string) => (lang === 'pa' ? PA_UI[en] ?? en : en);
+};

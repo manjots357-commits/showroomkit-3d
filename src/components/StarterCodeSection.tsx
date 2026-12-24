@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Check, Copy, Download, FileJson, Globe } from 'lucide-react';
+import { Check, Copy, Download, Eye, FileJson, Globe } from 'lucide-react';
 import { buildStarterFiles } from '../lib/starterCode';
 import { fileSlug, toApprovalJSON, type BuildContext } from '../lib/handoff';
 import { downloadBinaryFile, downloadTextFile } from '../lib/download';
-import { buildSiteZip } from '../lib/siteGenerator';
+import { buildSitePreview, buildSiteZip } from '../lib/siteGenerator';
 import { useI18n } from '../i18n';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import SectionHeader from './SectionHeader';
@@ -22,14 +22,41 @@ const copyLabel = (status: 'idle' | 'copied' | 'error', idle: string) =>
 
 export default function StarterCodeSection({ ctx }: { ctx: BuildContext }) {
   const { t, lang } = useI18n();
-  const [zipBusy, setZipBusy] = useState(false);
-  const downloadSite = () => {
-    setZipBusy(true);
+  const [busy, setBusy] = useState<'zip' | 'preview' | null>(null);
+  const [siteError, setSiteError] = useState<'export.siteError' | 'export.popupBlocked' | null>(null);
+  const downloadSite = async () => {
+    setBusy('zip');
+    setSiteError(null);
     try {
-      const { filename, data } = buildSiteZip(ctx, lang);
+      const { filename, data } = await buildSiteZip(ctx, lang);
       downloadBinaryFile(filename, data, 'application/zip');
+    } catch (err) {
+      console.error(err);
+      setSiteError('export.siteError');
     } finally {
-      setTimeout(() => setZipBusy(false), 600);
+      setBusy(null);
+    }
+  };
+  const previewSite = async () => {
+    setSiteError(null);
+    // Opened inside the click itself: a window opened after the await would be blocked as a pop-up.
+    const win = window.open('', '_blank');
+    if (!win) {
+      setSiteError('export.popupBlocked');
+      return;
+    }
+    setBusy('preview');
+    try {
+      const html = await buildSitePreview(ctx, lang);
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+      win.location.replace(url);
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (err) {
+      console.error(err);
+      win.close();
+      setSiteError('export.siteError');
+    } finally {
+      setBusy(null);
     }
   };
   const approvalJSON = useMemo(() => toApprovalJSON(ctx), [ctx]);
@@ -76,9 +103,13 @@ export default function StarterCodeSection({ ctx }: { ctx: BuildContext }) {
           title={t('export.title')}
           actions={
             <div className="btn-row">
-            <button type="button" className="btn btn--primary" onClick={downloadSite} disabled={zipBusy}>
+            <button type="button" className="btn btn--primary" onClick={downloadSite} disabled={busy !== null}>
               <Globe size={16} aria-hidden="true" />
-              {zipBusy ? t('export.zipBusy') : t('export.zip')}
+              {busy === 'zip' ? t('export.zipBusy') : t('export.zip')}
+            </button>
+            <button type="button" className="btn btn--ghost" onClick={previewSite} disabled={busy !== null}>
+              <Eye size={16} aria-hidden="true" />
+              {busy === 'preview' ? t('export.previewBusy') : t('export.preview')}
             </button>
             <button type="button" className="btn btn--primary" onClick={() => approvalCopy.copy(approvalJSON)}>
               {approvalCopy.status === 'copied' ? (
@@ -93,6 +124,7 @@ export default function StarterCodeSection({ ctx }: { ctx: BuildContext }) {
         >
           {t('export.lede')} {t('export.zipHint')}
         </SectionHeader>
+        {siteError && <p role="alert">{t(siteError)}</p>}
 
         <div className="card code-export reveal">
           <div className="code-export__bar">

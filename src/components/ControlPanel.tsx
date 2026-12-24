@@ -10,6 +10,7 @@ import {
   type SliderSpec,
   type WeatherMode,
 } from '../lib/sceneConfig';
+import { useTx } from '../i18n';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 
 interface Props {
@@ -38,6 +39,7 @@ function Slider({
   settings: SceneSettings;
   onChange: (next: SceneSettings) => void;
 }) {
+  const tx = useTx();
   const id = `ctrl-${spec.key}`;
   const hintId = `${id}-hint`;
   const value = settings[spec.key];
@@ -45,7 +47,7 @@ function Slider({
   return (
     <div className={`control${active ? '' : ' control--inactive'}`}>
       <div className="control__row">
-        <label htmlFor={id}>{spec.label}</label>
+        <label htmlFor={id}>{tx(spec.label)}</label>
         <output htmlFor={id} className="control__value">
           {spec.format(value)}
         </output>
@@ -64,7 +66,7 @@ function Slider({
       />
       {!active && spec.inactiveHint && (
         <p id={hintId} className="control__hint">
-          {spec.inactiveHint}
+          {tx(spec.inactiveHint)}
         </p>
       )}
     </div>
@@ -80,15 +82,16 @@ export default function ControlPanel({
   onReset,
   onToggleCamera,
 }: Props) {
+  const tx = useTx();
   const { status, copy } = useCopyFeedback();
 
   return (
     <div className="card control-panel">
-      <h3 className="control-panel__title">Scene Controls</h3>
+      <h3 className="control-panel__title">{tx('Scene Controls')}</h3>
 
       <fieldset className="control-group">
-        <legend className="control-group__title">Atmosphere / Weather</legend>
-        <div className="segmented" role="radiogroup" aria-label="Weather mode">
+        <legend className="control-group__title">{tx('Atmosphere / Weather')}</legend>
+        <div className="segmented" role="radiogroup" aria-label={tx('Weather mode')}>
           {WEATHER_MODES.map((w) => {
             const Icon = WEATHER_ICONS[w.id];
             return (
@@ -102,14 +105,14 @@ export default function ControlPanel({
                 />
                 <span>
                   <Icon size={15} aria-hidden="true" />
-                  {w.label}
+                  {tx(w.label)}
                 </span>
               </label>
             );
           })}
         </div>
         {reducedMotion && (
-          <p className="control__hint">Reduced motion is on: snow and mist are shown as a still frame.</p>
+          <p className="control__hint">{tx('Reduced motion is on: snow and mist are shown as a still frame.')}</p>
         )}
         {ATMOSPHERE_SLIDERS.map((s) => (
           <Slider key={s.key} spec={s} settings={settings} onChange={onChange} />
@@ -117,14 +120,14 @@ export default function ControlPanel({
       </fieldset>
 
       <fieldset className="control-group">
-        <legend className="control-group__title">Materials &amp; Motion</legend>
+        <legend className="control-group__title">{tx('Materials & Motion')}</legend>
         {MATERIAL_SLIDERS.map((s) => (
           <Slider key={s.key} spec={s} settings={settings} onChange={onChange} />
         ))}
 
         <div className="control">
           <div className="control__row">
-            <label htmlFor="ctrl-accent">Accent Color</label>
+            <label htmlFor="ctrl-accent">{tx('Accent Color')}</label>
             <output htmlFor="ctrl-accent" className="control__value">
               {settings.accent.toUpperCase()}
             </output>
@@ -136,7 +139,7 @@ export default function ControlPanel({
               value={settings.accent}
               onChange={(e) => onChange({ ...settings, accent: e.target.value })}
             />
-            <div className="swatches" role="group" aria-label="Preset accent colors">
+            <div className="swatches" role="group" aria-label={tx('Preset accent colors')}>
               {PRESETS.map((p) => (
                 <button
                   key={p.id}
@@ -156,20 +159,20 @@ export default function ControlPanel({
       <div className="control-panel__actions">
         <button type="button" className="btn btn--ghost btn--block" onClick={onToggleCamera} aria-pressed={camera === 'scroll'}>
           <Camera size={16} aria-hidden="true" />
-          Camera: {camera === 'hero' ? 'Hero' : 'Scroll preview'}
+          {tx('Camera')}: {tx(camera === 'hero' ? 'Hero' : 'Scroll preview')}
         </button>
         <div className="btn-row">
           <button type="button" className="btn btn--ghost" onClick={onReset}>
             <RotateCcw size={16} aria-hidden="true" />
-            Reset Scene
+            {tx('Reset Scene')}
           </button>
           <button type="button" className="btn btn--primary" onClick={() => copy(configJSON)}>
             {status === 'copied' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-            {status === 'copied' ? 'Copied!' : status === 'error' ? 'Copy failed' : 'Copy Starter Config JSON'}
+            {tx(status === 'copied' ? 'Copied!' : status === 'error' ? 'Copy failed' : 'Copy Starter Config JSON')}
           </button>
         </div>
         <p className="sr-only" aria-live="polite">
-          {status === 'copied' ? 'Starter config copied to clipboard' : ''}
+          {status === 'copied' ? tx('Starter config copied to clipboard') : ''}
         </p>
       </div>
     </div>

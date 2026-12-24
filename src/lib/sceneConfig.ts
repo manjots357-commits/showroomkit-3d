@@ -48,7 +48,7 @@ const snowflakeCount = (s: Pick<SceneSettings, 'weather' | 'snowDensity'>): numb
   hasSnow(s.weather) ? Math.round(s.snowDensity * MAX_SNOWFLAKES) : 0;
 
 export const DEFAULT_SETTINGS: Omit<SceneSettings, 'accent'> = {
-  weather: 'fog',
+  weather: 'fog-snow',
   fogDensity: 0.045,
   fogDepth: 0.5,
   snowDensity: 0.5,
